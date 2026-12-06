@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free bilingual CSCA Mathematics practice questions and exam preparation.">
+<title>CSCA Math Prep | Free Mathematics Practice</title>
+<style>
+:root{--navy:#14263d;--blue:#285b8f;--ink:#1d2938;--muted:#667386;--paper:#f5f7fa;--line:#e2e8f0;--white:#fff;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:800;letter-spacing:.08em;font-size:17px}.logo span{color:#8fc4f2}
+button,select{font:inherit}.lang{background:#fff;color:var(--navy);border:0;border-radius:9px;padding:9px 12px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:30px 20px 60px}
+.hero{background:linear-gradient(125deg,#14263d,#285b8f);color:#fff;border-radius:22px;padding:clamp(28px,6vw,58px);display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#b9d8f3;font-weight:800}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.06;margin:12px 0}
+.hero p{color:#e2edf8;max-width:620px}
+.hero-card{background:#ffffff14;border:1px solid #ffffff30;border-radius:16px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff12;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:24px}.stat small{color:#d8e6f4}
+.primary,.secondary{display:inline-block;border:0;border-radius:10px;padding:12px 17px;font-weight:800;text-decoration:none;cursor:pointer}
+.primary{background:#fff;color:var(--navy)}.secondary{background:var(--navy);color:#fff}
+.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.module{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;min-height:145px}
+.module .num{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.12em}.module h3{margin:9px 0 5px;font-size:17px}.module p{margin:0;color:var(--muted);font-size:13px}
+.quiz-wrap{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:18px}
+.topic-list{display:grid;gap:9px;align-content:start}
+.topic-btn{background:#fff;border:1px solid var(--line);padding:13px;border-radius:11px;text-align:left;cursor:pointer;color:var(--ink);font-weight:700}
+.topic-btn.active{border-color:var(--blue);box-shadow:0 0 0 2px #285b8f18;color:var(--blue)}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.qmeta{font-size:12px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.question{font-size:21px;font-weight:750;margin:12px 0 18px}
+.options{display:grid;gap:10px}.option{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px;text-align:left;cursor:pointer;color:var(--ink)}
+.option:hover{border-color:#8aaed0}.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#eaf7ef}.option.wrong{border-color:var(--red);background:#fff0ef}
+.feedback{margin-top:15px;padding:13px;border-radius:10px;background:#f1f5f9;display:none}.feedback.show{display:block}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.score{font-size:13px;color:var(--muted)}
+.promo{margin-top:42px;background:#eaf0f7;border:1px solid #d6e1ed;border-radius:18px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.promo p{color:var(--muted);margin:5px 0 0}
+.note{font-size:12px;color:var(--muted);margin-top:22px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.quiz-wrap{grid-template-columns:1fr}.topic-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header{padding:15px 17px}.grid{grid-template-columns:1fr 1fr}.module{padding:13px;min-height:130px}.promo{display:block}.promo .secondary{margin-top:15px}.topic-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CSCA <span>MATH PREP</span></div>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch language">RU</button>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-en="Free practice • Bilingual learning" data-ru="Бесплатная практика • Два языка">Free practice • Bilingual learning</div>
+      <h1 data-en="Prepare smarter for CSCA Mathematics." data-ru="Готовься к CSCA Mathematics системно.">Prepare smarter for CSCA Mathematics.</h1>
+      <p data-en="Understand the topics, practise with questions, and track your progress. Start with free sample tasks in English or Russian." data-ru="Разбирай темы, решай задания и отслеживай прогресс. Начни с бесплатных тренировочных вопросов на английском или русском.">Understand the topics, practise with questions, and track your progress. Start with free sample tasks in English or Russian.</p>
+      <a class="primary" href="#practice" data-en="Start free practice ↓" data-ru="Начать бесплатную практику ↓">Start free practice ↓</a>
+      <div class="stats">
+        <div class="stat"><b>48</b><small data-en="questions" data-ru="вопросов">questions</small></div>
+        <div class="stat"><b>60</b><small data-en="minutes" data-ru="минут">minutes</small></div>
+        <div class="stat"><b>100</b><small data-en="points" data-ru="баллов">points</small></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="eyebrow" data-en="Your study space" data-ru="Твоя подготовка">Your study space</div>
+      <h3 data-en="Learn. Practise. Improve." data-ru="Изучай. Практикуйся. Улучшай результат.">Learn. Practise. Improve.</h3>
+      <p data-en="Short topic-based questions help you identify what to revise next." data-ru="Короткие тематические задания помогут понять, что повторить дальше.">Short topic-based questions help you identify what to revise next.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2 data-en="The four syllabus modules" data-ru="Четыре модуля программы">The four syllabus modules</h2>
+      <p class="sub" data-en="Explore the main areas of CSCA Mathematics." data-ru="Основные разделы CSCA Mathematics.">Explore the main areas of CSCA Mathematics.</p></div>
+    </div>
+    <div class="grid">
+      <article class="module"><div class="num">MODULE 01</div><h3 data-en="Sets & Inequalities" data-ru="Множества и неравенства">Sets & Inequalities</h3><p data-en="Set operations, linear, quadratic and rational inequalities." data-ru="Операции над множествами, линейные, квадратные и рациональные неравенства.">Set operations, linear, quadratic and rational inequalities.</p></article>
+      <article class="module"><div class="num">MODULE 02</div><h3 data-en="Functions" data-ru="Функции">Functions</h3><p data-en="Function properties, elementary functions, sequences and basic derivatives." data-ru="Свойства функций, элементарные функции, последовательности и основы производной.">Function properties, elementary functions, sequences and basic derivatives.</p></article>
+      <article class="module"><div class="num">MODULE 03</div><h3 data-en="Geometry & Algebra" data-ru="Геометрия и алгебра">Geometry & Algebra</h3><p data-en="Analytic geometry, vectors, complex numbers and solid geometry." data-ru="Аналитическая геометрия, векторы, комплексные числа и стереометрия.">Analytic geometry, vectors, complex numbers and solid geometry.</p></article>
+      <article class="module"><div class="num">MODULE 04</div><h3 data-en="Probability & Statistics" data-ru="Вероятность и статистика">Probability & Statistics</h3><p data-en="Probability models, mean, variance and normal distribution." data-ru="Модели вероятности, среднее значение, дисперсия и нормальное распределение.">Probability models, mean, variance and normal distribution.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="practice">
+    <h2 data-en="Free practice questions" data-ru="Бесплатные тренировочные задания">Free practice questions</h2>
+    <p class="sub" data-en="Choose a module, answer the question and read the explanation." data-ru="Выбери модуль, ответь на вопрос и прочитай объяснение.">Choose a module, answer the question and read the explanation.</p>
+    <div class="quiz-wrap">
+      <nav class="topic-list" id="topicList" aria-label="Question modules"></nav>
+      <div class="quiz">
+        <div class="qmeta" id="qmeta">MODULE 01 • QUESTION 1/1</div>
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <span class="score" id="score"></span>
+          <button class="secondary" id="nextBtn" type="button" style="display:none" data-en="Next question" data-ru="Следующий вопрос">Next question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div><h2 data-en="Need the complete study pack?" data-ru="Нужен полный комплект материалов?">Need the complete study pack?</h2>
+    <p data-en="Get structured theory, formula sheets, worked examples and an extended practice collection through Telegram." data-ru="Получи систематизированную теорию, формулы, разобранные примеры и расширенный сборник заданий через Telegram.">Get structured theory, formula sheets, worked examples and an extended practice collection through Telegram.</p></div>
+    <a class="secondary" href="https://t.me/erdsghjn" target="_blank" rel="noopener noreferrer" data-en="Get full materials on Telegram ↗" data-ru="Получить полные материалы в Telegram ↗">Get full materials on Telegram ↗</a>
+  </section>
+  <p class="note" data-en="These are original practice questions for learning, not official past-paper questions. Always check the latest syllabus and exam rules on the official CSCA website." data-ru="Это авторские тренировочные задания, а не официальные вопросы прошлых экзаменов. Актуальную программу и правила экзамена проверяй на официальном сайте CSCA.">These are original practice questions for learning, not official past-paper questions. Always check the latest syllabus and exam rules on the official CSCA website.</p>
+</main>
+<footer>© 2026 CSCA Math Prep · <span data-en="Independent study project" data-ru="Независимый образовательный проект">Independent study project</span></footer>
+
+<script>
+const data = [
+ {title:{en:"Sets & Inequalities",ru:"Множества и неравенства"},tag:"MODULE 01",q:{en:"Solve the inequality: x² − 5x + 6 > 0",ru:"Реши неравенство: x² − 5x + 6 > 0"},opts:["x < 2 or x > 3","2 < x < 3","x > 2","x < 3"],answer:0,exp:{en:"Factorise: (x − 2)(x − 3) > 0. The product is positive outside the roots, so x < 2 or x > 3.",ru:"Разложим на множители: (x − 2)(x − 3) > 0. Произведение положительно вне корней, поэтому x < 2 или x > 3."}},
+ {title:{en:"Functions",ru:"Функции"},tag:"MODULE 02",q:{en:"What is the domain of f(x) = 1/(x − 4)?",ru:"Какова область определения функции f(x) = 1/(x − 4)?"},opts:["All real numbers","All real numbers except 4","x > 4","x < 4"],answer:1,exp:{en:"The denominator cannot be zero. Therefore x − 4 ≠ 0, so x ≠ 4.",ru:"Знаменатель не может равняться нулю. Поэтому x − 4 ≠ 0, то есть x ≠ 4."}},
+ {title:{en:"Geometry & Algebra",ru:"Геометрия и алгебра"},tag:"MODULE 03",q:{en:"What is the distance between A(1, 2) and B(4, 6)?",ru:"Чему равно расстояние между точками A(1, 2) и B(4, 6)?"},opts:["4","5","6","7"],answer:1,exp:{en:"Use the distance formula: √[(4−1)² + (6−2)²] = √(9+16) = 5.",ru:"Используем формулу расстояния: √[(4−1)² + (6−2)²] = √(9+16) = 5."}},
+ {title:{en:"Probability & Statistics",ru:"Вероятность и статистика"},tag:"MODULE 04",q:{en:"A fair six-sided die is rolled. What is the probability of getting an even number?",ru:"Бросают правильный шестигранный кубик. Какова вероятность выпадения чётного числа?"},opts:["1/6","1/3","1/2","2/3"],answer:2,exp:{en:"The even outcomes are 2, 4 and 6: 3 favourable outcomes out of 6. Probability = 3/6 = 1/2.",ru:"Чётные результаты: 2, 4 и 6. Это 3 благоприятных исхода из 6. Вероятность = 3/6 = 1/2."}}
+];
+let lang="en", current=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+function renderTopics(){
+ $("topicList").innerHTML="";
+ data.forEach((item,i)=>{const b=document.createElement("button");b.className="topic-btn"+(i===current?" active":"");b.textContent=item.title[lang];b.onclick=()=>{current=i;renderTopics();renderQuestion()};$("topicList").appendChild(b)});
+}
+function renderQuestion(){
+ const d=data[current];answered=false;
+ $("qmeta").textContent=d.tag+" • "+(lang==="en"?"SAMPLE QUESTION":"ПРИМЕР ЗАДАНИЯ");
+ $("question").textContent=d.q[lang];
+ $("options").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").style.display="none";
+ d.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>choose(i);$("options").appendChild(b)});
+ $("score").textContent=lang==="en"?"Choose one answer.":"Выбери один ответ.";
+}
+function choose(i){
+ if(answered)return;answered=true;const d=data[current];const buttons=[...$("options").children];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===d.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ const ok=i===d.answer;if(ok)score++;
+ $("feedback").className="feedback show";
+ $("feedback").innerHTML="<strong>"+(ok?(lang==="en"?"Correct!":"Правильно!"):(lang==="en"?"Not quite.":"Не совсем."))+"</strong><br>"+d.exp[lang];
+ $("score").textContent=(lang==="en"?"Correct answers in this visit: ":"Правильных ответов за эту сессию: ")+score+"/"+data.length;
+ $("nextBtn").style.display="inline-block";
+ $("nextBtn").textContent=lang==="en"?(current===data.length-1?"Back to first question":"Next question"):(current===data.length-1?"К первому вопросу":"Следующий вопрос");
+}
+$("nextBtn").onclick=()=>{current=(current+1)%data.length;renderTopics();renderQuestion()};
+$("langBtn").onclick=()=>{
+ lang=lang==="en"?"ru":"en";document.documentElement.lang=lang;
+ document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang]});
+ $("langBtn").textContent=lang==="en"?"RU":"EN";renderTopics();renderQuestion();
+};
+renderTopics();renderQuestion();
+</script>
+</body>
+</html>
