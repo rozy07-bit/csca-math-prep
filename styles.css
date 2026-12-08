@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #202b40;
+  line-height: 1.6;
+}
+
+.topbar {
+  background: #fff;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 12px #17233a10;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: bold;
+  color: #2456a6;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button, nav a {
+  cursor: pointer;
+  font: inherit;
+}
+
+nav button, nav a {
+  border: 0;
+  background: transparent;
+  color: #34445e;
+  text-decoration: none;
+  padding: 8px;
+}
+
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: 35px auto;
+}
+
+.hero, .card, .module-card, .lesson-card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 5px 25px #17233a0c;
+}
+
+.hero {
+  padding: 55px 35px;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 15px 0;
+}
+
+.badge {
+  color: #2456a6;
+  background: #eaf1ff;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.primary {
+  background: #2456a6;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 22px;
+  margin-top: 15px;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.module-card, .lesson-card {
+  margin-bottom: 16px;
+}
+
+.module-card button, .lesson-card button {
+  background: #2456a6;
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.back {
+  border: 0;
+  background: transparent;
+  color: #2456a6;
+  padding: 10px 0;
+  margin-bottom: 15px;
+}
+
+.answer-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #dce3ef;
+  background: white;
+  border-radius: 9px;
+}
+
+.answer-option:hover {
+  background: #edf3ff;
+}
+
+.feedback {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #edf3ff;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #758198;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    padding: 30px 22px;
+  }
+}
