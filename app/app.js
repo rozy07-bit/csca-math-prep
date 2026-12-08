@@ -1,4 +1,4 @@
-import { ALL_MODULES } from "./module1/module1.js";
+import { ALL_MODULES } from "./data/module1.js";
 
 // ------------------------------
 // APPLICATION STATE
