@@ -3,54 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="CSCA Math Prep — preparation for the CSCA Mathematics exam.">
   <title>CSCA Math Prep</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" id="nav-home">CSCA Math Prep</a>
-    <nav>
-      <button id="nav-modules">Модули</button>
-      <button id="nav-about">About CSCA</button>
-      <a href="https://t.me/erdsghjn">Telegram</a>
+  <header class="site-header">
+    <a class="brand" href="#home">CSCA Math Prep</a>
+    <nav class="main-nav">
+      <a href="#home" data-i18n="navHome">Главная</a>
+      <a href="#modules" data-i18n="navModules">Модули</a>
+      <a href="#about" data-i18n="navAbout">О проекте</a>
     </nav>
+    <div class="language-switch">
+      <button type="button" class="lang-button active" data-lang="ru">RU</button>
+      <button type="button" class="lang-button" data-lang="en">EN</button>
+    </div>
   </header>
 
-  <main class="container">
-    <section id="view-home" class="view active">
-      <div class="hero">
-        <span class="badge">Free Study Platform</span>
-        <h1>CSCA Math Prep</h1>
-        <p>Пошаговая подготовка к экзамену CSCA Mathematics.</p>
-        <button class="primary" id="btn-start-learning">Начать обучение</button>
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR CSCA MATHEMATICS GUIDE</span>
+        <h1 data-i18n="heroTitle">Подготовься к CSCA Mathematics</h1>
+        <p data-i18n="heroText">
+          Изучай теорию, решай задания и проверяй свои знания шаг за шагом.
+        </p>
+        <a class="primary-button" href="#modules" data-i18n="startButton">
+          Начать подготовку
+        </a>
       </div>
-      <h2>Учебные модули</h2>
-      <div id="modules-grid" class="modules-grid"></div>
+      <div class="hero-card">
+        <div class="hero-card-icon">∑</div>
+        <h2>CSCA</h2>
+        <p>Mathematics Preparation</p>
+        <div class="hero-card-line"></div>
+        <span>Learn · Practice · Improve</span>
+      </div>
     </section>
 
-    <section id="view-module" class="view">
-      <button class="back" data-back="home">← Назад</button>
-      <div id="module-header"></div>
-      <div id="lessons-list"></div>
+    <section id="modules" class="section">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="learningPath">YOUR LEARNING PATH</span>
+        <h2 data-i18n="modulesTitle">Учебные модули</h2>
+        <p data-i18n="modulesText">Выбери модуль и начни обучение.</p>
+      </div>
+
+      <div id="module-list" class="module-grid">
+        <div class="loading-message">Загрузка модулей...</div>
+      </div>
     </section>
 
-    <section id="view-lesson" class="view">
-      <button class="back" id="btn-back-to-module">← К урокам</button>
+    <section id="lesson-view" class="section hidden">
+      <button id="back-to-modules" class="back-button" type="button">
+        ← <span data-i18n="backModules">Назад к модулям</span>
+      </button>
       <div id="lesson-container"></div>
     </section>
 
-    <section id="view-about" class="view">
-      <button class="back" data-back="home">← На главную</button>
-      <h1>About CSCA</h1>
-      <p>CSCA Mathematics — экзамен по математике для поступающих в университеты Китая.</p>
-      <p>На платформе ты можешь изучать теорию, решать задачи и проверять свои знания.</p>
-      <a href="https://t.me/erdsghjn">Связаться в Telegram</a>
+    <section id="practice-view" class="section hidden">
+      <button id="back-to-lesson" class="back-button" type="button">
+        ← <span data-i18n="backLesson">Назад к уроку</span>
+      </button>
+      <div id="practice-container"></div>
+    </section>
+
+    <section id="about" class="about-section">
+      <span class="eyebrow" data-i18n="aboutLabel">ABOUT THE PROJECT</span>
+      <h2 data-i18n="aboutTitle">О проекте CSCA Math Prep</h2>
+      <p data-i18n="aboutText">
+        Проект создан для самостоятельной подготовки к экзамену CSCA Mathematics.
+      </p>
+      <a class="telegram-link" href="https://t.me/erdsghjn" target="_blank" rel="noopener noreferrer">
+        Telegram: @erdsghjn
+      </a>
     </section>
   </main>
 
-  <footer>CSCA Math Prep · Бесплатная подготовка</footer>
+  <footer class="site-footer">
+    <p>© 2026 CSCA Math Prep</p>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-
