@@ -1,73 +1,56 @@
-<section class="card progress-panel">
-    <div class="progress-header">
-      <div>
-        <h2>Прогресс обучения</h2>
-        <p class="muted" id="overall-progress-label">Выполнено: 0%</p>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSCA Math Prep</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="nav-home">CSCA Math Prep</a>
+    <nav>
+      <button id="nav-modules">Модули</button>
+      <button id="nav-about">About CSCA</button>
+      <a href="https://t.me/erdsghjn">Telegram</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <span class="badge">Free Study Platform</span>
+        <h1>CSCA Math Prep</h1>
+        <p>Пошаговая подготовка к экзамену CSCA Mathematics.</p>
+        <button class="primary" id="btn-start-learning">Начать обучение</button>
       </div>
-      <span class="progress-percent" id="overall-progress-percent">0%</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="overall-progress-fill" style="width: 0%;"></div>
-    </div>
-    <div class="progress-breakdown" id="progress-breakdown"></div>
-  </section>
+      <h2>Учебные модули</h2>
+      <div id="modules-grid" class="modules-grid"></div>
+    </section>
 
-  <section class="section-block">
-    <div class="section-head">
-      <h2>Четыре модуля программы</h2>
-      <p class="muted">Выберите модуль для перехода к урокам, практике, мини-тестам и итоговому экзамену модуля.</p>
-    </div>
-    <div class="modules-grid" id="modules-grid"></div>
-  </section>
+    <section id="view-module" class="view">
+      <button class="back" data-back="home">← Назад</button>
+      <div id="module-header"></div>
+      <div id="lessons-list"></div>
+    </section>
 
-  <section class="card about-preview">
-    <h2>About CSCA</h2>
-    <p>
-      Экзамен CSCA по математике проверяет базовые и прикладные разделы школьного и предвузовского курса: множества и неравенства, функции и последовательности, геометрию и алгебру, а также элементы вероятности и статистики. На платформе теория дана с формулами и обозначениями прямо внутри урока, а каждая ошибка сопровождается разбором.
-    </p>
-    <div class="about-cta-row">
-      <button type="button" class="btn btn-secondary" id="btn-more-about">Подробнее об экзамене</button>
-      <a class="btn btn-primary" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">Написать в Telegram</a>
-    </div>
-  </section>
-</section>
+    <section id="view-lesson" class="view">
+      <button class="back" id="btn-back-to-module">← К урокам</button>
+      <div id="lesson-container"></div>
+    </section>
 
-<section id="view-about" class="view">
-  <button type="button" class="btn btn-ghost back-btn" data-back="home">← На главную</button>
-  <article class="card prose-card">
-    <h1>About CSCA — информация об экзамене</h1>
-    <p>
-      <strong>CSCA Mathematics</strong> оценивает умение работать с математическими моделями, преобразовывать выражения, решать уравнения и неравенства, анализировать функции, геометрические фигуры и вероятностные задачи.
-    </p>
-    <h2>Как устроено обучение на CSCA Math Prep</h2>
-    <ul class="clean-list">
-      <li><strong>4 тематических модуля:</strong> в каждом модуле 4–5 уроков в зависимости от объёма раздела.</li>
-      <li><strong>Теория на русском с формулами и обозначениями внутри урока:</strong> без отрыва от смысла темы.</li>
-      <li><strong>Разобранные примеры:</strong> пошаговая логика решения перед самостоятельной работой.</li>
-      <li><strong>Практика, мини-тест и итоговый тест модуля:</strong> автоматическая проверка и объяснение каждого неверного ответа.</li>
-    </ul>
-    <h2>Контакт Telegram</h2>
-    <p>
-      По вопросам подготовки, обратной связи или получения расширенных материалов напишите напрямую в Telegram:
-    </p>
-    <a class="btn btn-primary" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">Открыть чат в Telegram</a>
-  </article>
-</section>
+    <section id="view-about" class="view">
+      <button class="back" data-back="home">← На главную</button>
+      <h1>About CSCA</h1>
+      <p>CSCA Mathematics — экзамен по математике для поступающих в университеты Китая.</p>
+      <p>На платформе ты можешь изучать теорию, решать задачи и проверять свои знания.</p>
+      <a href="https://t.me/erdsghjn">Связаться в Telegram</a>
+    </section>
+  </main>
 
-<section id="view-module" class="view">
-  <button type="button" class="btn btn-ghost back-btn" data-back="home">← К списку модулей</button>
-  <div id="module-header" class="card module-banner"></div>
-  <div class="lessons-list" id="lessons-list"></div>
-  <div class="card final-exam-card" id="final-exam-entry"></div>
-</section>
+  <footer>CSCA Math Prep · Бесплатная подготовка</footer>
 
-<section id="view-lesson" class="view">
-  <button type="button" class="btn btn-ghost back-btn" id="btn-back-to-module">← К урокам модуля</button>
-  <div id="lesson-container"></div>
-</section>
-
-<section id="view-final" class="view">
-  <button type="button" class="btn btn-ghost back-btn" id="btn-back-to-module-from-final">← К урокам модуля</button>
-  <div id="final-exam-container"></div>
-</section>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
 
