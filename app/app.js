@@ -1,7 +1,4 @@
-import { ALL_MODULES } from "./data/module1.js";
-
-// ------------------------------
-// APPLICATION STATE
+import { ALL_MODULES } from "../data/module1.js";
 // ------------------------------
 
 let currentModule = null;
